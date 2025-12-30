@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="25" style="-fx-background-color: #f7f8fc;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.mobilebanking.controller.TransactionHistoryController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="📊 Transaction History" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label text="View all your transactions" style="-fx-font-size: 14px; -fx-text-fill: #888; -fx-padding: 5 0 0 0;"/>
+        </VBox>
+        <Button text="Back to Home" onAction="#handleBack" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.3), 8, 0, 0, 2);"/>
+    </HBox>
+
+    <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 15; -fx-font-size: 13px;">
+        <columns>
+            <TableColumn fx:id="dateTimeColumn" text="Date and Time" prefWidth="180" style="-fx-alignment: CENTER-LEFT;"/>
+            <TableColumn fx:id="typeColumn" text="Type" prefWidth="140" style="-fx-alignment: CENTER;"/>
+            <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120" style="-fx-alignment: CENTER-RIGHT;"/>
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="280" style="-fx-alignment: CENTER-LEFT;"/>
+        </columns>
+        <placeholder>
+            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 50;">
+                <Label text="📄" style="-fx-font-size: 48px;"/>
+                <Label text="No transactions yet" style="-fx-font-size: 18px; -fx-text-fill: #999; -fx-font-weight: bold;"/>
+                <Label text="Start by adding money to your wallet" style="-fx-font-size: 13px; -fx-text-fill: #bbb;"/>
+            </VBox>
+        </placeholder>
+    </TableView>
+</VBox>

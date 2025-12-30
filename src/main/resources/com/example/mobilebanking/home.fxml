@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: #f7f8fc;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.mobilebanking.controller.HomeController">
+<VBox spacing="0" style="-fx-background-color: #f7f8fc;">
+    
+    <!-- Header with Gradient -->
+    <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-padding: 30 30 25 30;">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="👋 Hello," style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            <Label fx:id="nameLabel" text="User Name" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label fx:id="mobileLabel" text="Mobile" style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+        </VBox>
+        <Button text="Logout" onAction="#handleLogout" style="-fx-background-color: rgba(255,255,255,0.25); -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10 25; -fx-background-radius: 25; -fx-cursor: hand; -fx-border-color: rgba(255,255,255,0.3); -fx-border-width: 1; -fx-border-radius: 25;"/>
+    </HBox>
+
+    <!-- Balance Card -->
+    <VBox alignment="CENTER" spacing="12" style="-fx-background-color: white; -fx-padding: 35 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 3);">
+        <Label text="💰 Available Balance" style="-fx-font-size: 14px; -fx-text-fill: #888; -fx-font-weight: 600;"/>
+        <Label fx:id="balanceLabel" text="৳ 0.00" style="-fx-font-size: 42px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+    </VBox>
+
+    <!-- Actions Grid -->
+    <GridPane hgap="20" vgap="20" style="-fx-padding: 30;">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <!-- Add Money -->
+        <VBox alignment="CENTER" spacing="12" onMouseClicked="#handleAddMoney" style="-fx-background-color: white; -fx-padding: 30 20; -fx-background-radius: 15; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 12, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 15;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="💰" style="-fx-font-size: 40px;"/>
+            <Label text="Add Money" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label text="Deposit funds" style="-fx-font-size: 12px; -fx-text-fill: #999;"/>
+        </VBox>
+
+        <!-- Cash Out -->
+        <VBox alignment="CENTER" spacing="12" onMouseClicked="#handleCashOut" style="-fx-background-color: white; -fx-padding: 30 20; -fx-background-radius: 15; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 12, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 15;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="💵" style="-fx-font-size: 40px;"/>
+            <Label text="Cash Out" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label text="Withdraw money" style="-fx-font-size: 12px; -fx-text-fill: #999;"/>
+        </VBox>
+
+        <!-- Send Money -->
+        <VBox alignment="CENTER" spacing="12" onMouseClicked="#handleSendMoney" style="-fx-background-color: white; -fx-padding: 30 20; -fx-background-radius: 15; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 12, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 15;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="📤" style="-fx-font-size: 40px;"/>
+            <Label text="Send Money" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label text="Transfer to others" style="-fx-font-size: 12px; -fx-text-fill: #999;"/>
+        </VBox>
+
+        <!-- Payment -->
+        <VBox alignment="CENTER" spacing="12" onMouseClicked="#handlePayment" style="-fx-background-color: white; -fx-padding: 30 20; -fx-background-radius: 15; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 12, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 15;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="💳" style="-fx-font-size: 40px;"/>
+            <Label text="Payment" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label text="Pay merchants" style="-fx-font-size: 12px; -fx-text-fill: #999;"/>
+        </VBox>
+
+        <!-- Transaction History - Full Width -->
+        <VBox alignment="CENTER" spacing="12" onMouseClicked="#handleTransactionHistory" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-padding: 25 20; -fx-background-radius: 15; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.3), 12, 0, 0, 3);" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+            <Label text="📊" style="-fx-font-size: 36px;"/>
+            <Label text="Transaction History" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="View all your transactions" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+        </VBox>
+    </GridPane>
+</VBox>
+</ScrollPane>

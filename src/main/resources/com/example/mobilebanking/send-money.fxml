@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background: #f7f8fc;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.mobilebanking.controller.SendMoneyController">
+<VBox alignment="CENTER" spacing="25" style="-fx-background-color: transparent;">
+    <padding>
+        <Insets top="40" right="50" bottom="40" left="50"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="12">
+        <Label text="📤" style="-fx-font-size: 56px;"/>
+        <Label text="Send Money" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+        <Label text="Transfer money to another user" style="-fx-font-size: 13px; -fx-text-fill: #888;"/>
+    </VBox>
+
+    <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 35; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 3); -fx-border-color: #e8e8e8; -fx-border-width: 1; -fx-border-radius: 20;">
+        <VBox spacing="8">
+            <Label text="Receiver Mobile Number" style="-fx-font-size: 13px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <TextField fx:id="receiverMobileField" promptText="e.g., 01712345678" style="-fx-font-size: 15px; -fx-padding: 14; -fx-background-radius: 12; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 12;"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Amount (৳)" style="-fx-font-size: 13px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <TextField fx:id="amountField" promptText="0.00" style="-fx-font-size: 15px; -fx-padding: 14; -fx-background-radius: 12; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 12;"/>
+        </VBox>
+
+        <HBox spacing="12">
+            <Button text="Send Money" onAction="#handleSendMoney" HBox.hgrow="ALWAYS" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15; -fx-background-radius: 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.4), 10, 0, 0, 3);"/>
+            <Button text="Back" onAction="#handleBack" style="-fx-background-color: #f0f0f0; -fx-text-fill: #666; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15 30; -fx-background-radius: 12; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>
+</ScrollPane>

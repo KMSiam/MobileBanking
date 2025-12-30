@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background: linear-gradient(to bottom right, #667eea 0%, #764ba2 100%);" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.mobilebanking.controller.SignupController">
+<VBox alignment="CENTER" spacing="25" style="-fx-background-color: transparent;">
+    <padding>
+        <Insets top="40" right="50" bottom="40" left="50"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="8">
+        <Label text="✨" style="-fx-font-size: 48px;"/>
+        <Label text="Create Account" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Join us and start your banking journey" style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+    </VBox>
+
+    <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 35; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0, 0, 5);">
+        <VBox spacing="6">
+            <Label text="Full Name" style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <TextField fx:id="nameField" promptText="Enter your full name" style="-fx-font-size: 14px; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 10;"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Mobile Number" style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <TextField fx:id="mobileField" promptText="e.g., 01712345678" style="-fx-font-size: 14px; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 10;"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Password" style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="passwordField" promptText="Create a password" style="-fx-font-size: 14px; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 10;"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Confirm Password" style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password" style="-fx-font-size: 14px; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 10;"/>
+        </VBox>
+
+        <Button text="Sign Up" onAction="#handleSignup" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 14; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.4), 10, 0, 0, 3);"/>
+        
+        <HBox alignment="CENTER" spacing="5" style="-fx-padding: 5 0 0 0;">
+            <Label text="Already have an account?" style="-fx-font-size: 13px; -fx-text-fill: #666;"/>
+            <Hyperlink text="Login" onAction="#handleGoToLogin" style="-fx-font-size: 13px; -fx-text-fill: #667eea; -fx-font-weight: bold; -fx-underline: false;"/>
+        </HBox>
+    </VBox>
+</VBox>
+</ScrollPane>
